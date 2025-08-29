@@ -39,7 +39,9 @@ QRectF TableElement::render(QPainter& painter, const QPointF& startPos,
         font.setBold(true);
 
         painter.setFont(font);
-        painter.setPen(QPen(Qt::black, 1));
+        // 미리보기(QImage)인지 PDF인지 확인하여 선 두께 조정
+        qreal penWidth = (dynamic_cast<QImage*>(painter.device())) ? 2.5 : 1.0;
+        painter.setPen(QPen(Qt::black, penWidth));
 
         QFontMetrics metrics(painter.font());
         // QRectF boundingBox(cursorPoint, QSizeF(pxContentSize.width(), metrics.height()));
@@ -77,7 +79,9 @@ QRectF TableElement::render(QPainter& painter, const QPointF& startPos,
             }
 
             QRectF boundingBox(headerCursorPoint, QSizeF(cellWidth, rowHeight));
-            painter.setPen(QPen(Qt::black, 1.0));
+            // 미리보기(QImage)인지 PDF인지 확인하여 선 두께 조정
+            qreal penWidth = (dynamic_cast<QImage*>(painter.device())) ? 2.5 : 1.0;
+            painter.setPen(QPen(Qt::black, penWidth));
             painter.fillRect(boundingBox, cellData.bgColor);
             painter.drawRect(boundingBox);
             ///
@@ -172,7 +176,9 @@ QRectF TableElement::render(QPainter& painter, const QPointF& startPos,
 
                 // QRectF boundingBox(innerCursorPoint, QSizeF(cellWidth, cellHeight));
                 QRectF boundingBox(QPointF(cellRectXPos, cellRectYPos), QSizeF(cellWidth, cellHeight));
-                painter.setPen(QPen(Qt::black, 1.0));
+                // 미리보기(QImage)인지 PDF인지 확인하여 선 두께 조정
+            qreal penWidth = (dynamic_cast<QImage*>(painter.device())) ? 2.5 : 1.0;
+            painter.setPen(QPen(Qt::black, penWidth));
                 painter.fillRect(boundingBox, cellData.bgColor);
                 painter.drawRect(boundingBox);
                 ///
@@ -248,7 +254,9 @@ QRectF TableElement::render(QPainter& painter, const QPointF& startPos,
             }
 
             QRectF boundingBox(footerCursorPoint, QSizeF(cellWidth, rowHeight));
-            painter.setPen(QPen(Qt::black, 1.0));
+            // 미리보기(QImage)인지 PDF인지 확인하여 선 두께 조정
+            qreal penWidth = (dynamic_cast<QImage*>(painter.device())) ? 2.5 : 1.0;
+            painter.setPen(QPen(Qt::black, penWidth));
             painter.fillRect(boundingBox, cellData.bgColor);
             painter.drawRect(boundingBox);
             ///

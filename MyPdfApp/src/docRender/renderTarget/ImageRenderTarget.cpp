@@ -34,7 +34,13 @@ void ImageRenderTarget::initPainter() {
             painter = std::make_unique<QPainter>(image.get());
         }
 
-        painter->setRenderHint(QPainter::Antialiasing);
+        // 고품질 렌더링 설정
+        painter->setRenderHint(QPainter::Antialiasing, true);
+        painter->setRenderHint(QPainter::TextAntialiasing, true);
+        painter->setRenderHint(QPainter::SmoothPixmapTransform, true);
+        painter->setRenderHint(QPainter::VerticalSubpixelPositioning, true);
+        
+        
         painter->translate(pageSettings.pxMargins, pageSettings.pxMargins);
     }
 }

@@ -11,7 +11,8 @@ PreviewImageProvider::PreviewImageProvider()
     : QQuickImageProvider(QQuickImageProvider::Image) {}
 
 QImage PreviewImageProvider::requestImage(const QString &id, QSize *size, const QSize &requestedSize) {
-    QImage retImage(600, 848, QImage::Format_ARGB32);
+    // A4 비율로 고해상도 이미지 생성 (300 DPI 기반)
+    QImage retImage(2480, 3508, QImage::Format_ARGB32);
     retImage.fill(Qt::white);
 
     PdfExporter *pdfExporter = PdfExporter::getInstance();
@@ -27,8 +28,8 @@ QImage PreviewImageProvider::requestImage(const QString &id, QSize *size, const 
                     *size = previewImage->size();
                 }
 
-                // mm to pixel with dpi
-                retImage = previewImage->scaled(QSize((210*97)/25.4, (297*97)/25.4), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                // 고해상도로 스케일링하여 선명도 향상
+                retImage = previewImage->scaled(QSize(2480, 3508), Qt::KeepAspectRatio, Qt::SmoothTransformation);
             }
         } else {
             qDebug() << "requestImage, id does not start with page_";
@@ -139,7 +140,7 @@ std::shared_ptr<QImage> PdfExporter::getPreviewImage(const int &previewIndex) {
     if (previewIndex >= 0 && previewIndex < previewImages.size()) {
         return previewImages[previewIndex];
     } else {
-        std::shared_ptr<QImage> defaultPage = std::make_shared<QImage>(600, 848,
+        std::shared_ptr<QImage> defaultPage = std::make_shared<QImage>(2480, 3508,
                                                                        QImage::Format_ARGB32);
         defaultPage->fill(Qt::white);
 

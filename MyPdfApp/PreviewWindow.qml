@@ -87,7 +87,9 @@ ApplicationWindow {
                                     // height : 848
                                     fillMode: Image.PreserveAspectFit
                                     asynchronous: true
-                                    cache: false
+                                    cache: true
+                                    smooth: true
+                                    mipmap: true
 
                                     Rectangle {
                                         anchors.fill: parent
