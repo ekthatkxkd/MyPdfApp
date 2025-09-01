@@ -1,5 +1,6 @@
 #include "include/docRender/renderTarget/ImageRenderTarget.h"
 #include <QDebug>
+#include <string>
 
 ImageRenderTarget::ImageRenderTarget(QImage::Format format)
     : RenderTarget() {
@@ -27,6 +28,10 @@ void ImageRenderTarget::initDefaultImage(QImage::Format format) {
 }
 
 void ImageRenderTarget::initPainter() {
+    static int nNum = 0;
+    nNum++;
+    std::string sNum = std::to_string(nNum);
+
     if (image != nullptr) {
         if (painter != nullptr) {
             painter->begin(image.get());
@@ -35,6 +40,15 @@ void ImageRenderTarget::initPainter() {
         }
 
         painter->setRenderHint(QPainter::Antialiasing);
+
+        qDebug() << "[LLDDSS] image->width() : " << image->width();
+        qDebug() << "[LLDDSS] image->height() : " << image->height();
+        qDebug() << "[LLDDSS] image x : " << (image->width()/2);
+        qDebug() << "[LLDDSS] image y : " << (image->height()-10);
+
+        painter->drawText(image->width()/2, image->height()-10, QString::fromStdString(sNum));
+
+
         painter->translate(pageSettings.pxMargins, pageSettings.pxMargins);
     }
 }

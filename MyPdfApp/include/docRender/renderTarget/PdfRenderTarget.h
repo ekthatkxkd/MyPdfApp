@@ -13,6 +13,7 @@ public:
     void newPage() override;
     void finalize() override;
 
+    int nPageNum = 0;
 private:
     void initDefaultPdf(const QString& filename);
 
